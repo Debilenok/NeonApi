@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог и гайды — NEONAPI</title>
+<link rel="stylesheet" href="стил.css">
+</head>
+<body>
+<canvas id="sky" data-intensity="0.7" aria-hidden="true"></canvas>
+<div class="bg-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="индекс.html">Главная</a>
+      <a href="о-нас.html">О нас</a>
+      <a href="услуги.html">Каталог</a>
+      <a href="блог.html">Блог</a>
+      <a href="контакты.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:24px">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>гайды и новости</span>
+      <h1 data-reveal data-delay="60">Пишем о том, <span class="grad-text">что реально ломается</span></h1>
+      <p class="lead" data-reveal data-delay="120">Изменения прайсов, подводные камни интеграций и способы не слить бюджет на токенах.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="count-line" data-reveal>
+        <div class="chips">
+          <button class="chip on" data-filter-cat="all">Все</button>
+          <button class="chip" data-filter-cat="price">Цены</button>
+          <button class="chip" data-filter-cat="guide">Гайды</button>
+          <button class="chip" data-filter-cat="eng">Инженерия</button>
+        </div>
+        <span>Материалов: <b id="postCount" style="color:var(--pink)">6</b></span>
+      </div>
+
+      <div class="grid g3">
+        <article class="card glass post" data-cat="price" data-reveal>
+          <div class="post-cover"><span>цены · срочно</span></div>
+          <div class="post-body">
+            <h3>Gemini 4 дорожает вдвое с 1 декабря</h3>
+            <p>Промо-тариф $2/$10 на Carbon и Argon действует до 30 ноября. С 1 декабря — $4/$20 за миллион токенов.</p>
+            <div class="post-foot"><time>29.11.2026</time><button class="btn sm ghost" data-modal-open="#post1">Читать</button></div>
+          </div>
+        </article>
+
+        <article class="card glass post" data-cat="guide" data-reveal data-delay="80">
+          <div class="post-cover"><span>гайд</span></div>
+          <div class="post-body">
+            <h3>Первый запрос за пять минут</h3>
+            <p>Выпускаем ключ, ставим base_url, отправляем сообщение. Три строки изменений в существующем коде.</p>
+            <div class="post-foot"><time>26.11.2026</time><button class="btn sm ghost" data-modal-open="#post2">Читать</button></div>
+          </div>
+        </article>
+
+        <article class="card glass post" data-cat="eng" data-reveal data-delay="160">
+          <div class="post-cover"><span>инженерия</span></div>
+          <div class="post-body">
+            <h3>Кэш входа: как срезать 90% счёта</h3>
+            <p>Повторяющийся системный промпт не нужно оплачивать заново каждый ход. Разбираем множители и точку окупаемости.</p>
+            <div class="post-foot"><time>21.11.2026</time><button class="btn sm ghost" data-modal-open="#post3">Читать</button></div>
+          </div>
+        </article>
+
+        <article class="card glass post" data-cat="eng" data-reveal>
+          <div class="post-cover"><span>инженерия</span></div>
+          <div class="post-body">
+            <h3>Пиковые часы DeepSeek</h3>
+            <p>Тариф меняется вдвое по времени суток. Показываем, как перенести батч на ночь и платить половину.</p>
+            <div class="post-foot"><time>14.11.2026</time><button class="btn sm ghost" data-modal-open="#post4">Читать</button></div>
+          </div>
+        </article>
+
+        <article class="card glass post" data-cat="guide" data-reveal data-delay="80">
+          <div class="post-cover"><span>гайд</span></div>
+          <div class="post-body">
+            <h3>Fallback-цепочка на три модели</h3>
+            <p>Что делать, когда провайдер отдаёт 429 в самый неподходящий момент. Собираем роутер перетаскиванием.</p>
+            <div class="post-foot"><time>07.11.2026</time><button class="btn sm ghost" data-modal-open="#post5">Читать</button></div>
+          </div>
+        </article>
+
+        <article class="card glass post" data-cat="price" data-reveal data-delay="160">
+          <div class="post-cover"><span>цены</span></div>
+          <div class="post-body">
+            <h3>Ноябрьский срез: кто дешевле</h3>
+            <p>Сравниваем 23 модели по цене выхода и объясняем, почему дешёвый вход не всегда значит дешёвый счёт.</p>
+            <div class="post-foot"><time>02.11.2026</time><button class="btn sm ghost" data-modal-open="#post6">Читать</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo mb" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+        <p class="dim" style="font-size:.88rem">Учебный проект. Тексты написаны для демонстрации интерфейса.</p>
+        <div class="socials"><a class="soc" href="#">TG</a><a class="soc" href="#">GH</a><a class="soc" href="#">DC</a><a class="soc" href="#">X</a></div>
+      </div>
+      <div><h5>Продукт</h5><ul><li><a href="услуги.html">Каталог</a></li><li><a href="услуги.html#calc">Калькулятор</a></li><li><a href="услуги.html#keys">Ключи</a></li></ul></div>
+      <div><h5>Компания</h5><ul><li><a href="о-нас.html">О нас</a></li><li><a href="блог.html">Блог</a></li><li><a href="контакты.html">Контакты</a></li></ul></div>
+      <div><h5>Дайджест</h5><form id="subForm" class="flex"><div class="field" style="flex:1 1 150px"><input type="email" placeholder="почта" aria-label="Email"></div><button class="btn sm" type="submit">OK</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> NEONAPI Demo</span><span>Курс ЦБ РФ 82,2732 ₽/$</span></div>
+  </div>
+</footer>
+
+<button id="toTop" class="btn sm" style="position:fixed;right:18px;bottom:88px;z-index:700;opacity:0;transition:opacity .3s">↑</button>
+
+<!-- статьи в модалках -->
+<div class="modal-back" id="post1"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">цены</span>
+  <h3>Gemini 4 дорожает вдвое с 1 декабря</h3>
+  <p class="dim">29 ноября 2026 · 3 минуты чтения</p>
+  <p>Google держит вводный тариф на Gemini 4 Carbon и Gemini 4 Argon: <b>$2 за миллион входных</b> и <b>$10 за миллион выходных</b>. Окно закрывается 30 ноября включительно.</p>
+  <p>С 1 декабря ставки становятся $4 и $20. Кэш-чтение подорожает синхронно: с $0.10 до $0.20 за миллион.</p>
+  <div class="table-wrap mb"><table><thead><tr><th>Период</th><th>Вход</th><th>Выход</th><th>Кэш</th></tr></thead><tbody>
+    <tr><td>до 30.11.2026</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td></tr>
+    <tr><td>с 01.12.2026</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td></tr>
+  </tbody></table></div>
+  <p><b>Что делать.</b> Если у тебя агент крутится на Carbon, посмотри в сторону Gemini 3.8 Flash — его промо $0.75/$3.75 живёт до конца декабря. Или разведи нагрузку: сложные ходы на Carbon, рутина на Flash.</p>
+  <p class="note">Отдельно: у OpenAI промо на GPT-5.6 Sol тоже заканчивается 30 ноября. Проверь, не завязан ли на него твой роутер.</p>
+  <a class="btn mt" href="услуги.html">Пересчитать смету</a>
+</div></div>
+
+<div class="modal-back" id="post2"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">гайд</span>
+  <h3>Первый запрос за пять минут</h3>
+  <p class="dim">26 ноября 2026 · 4 минуты</p>
+  <p><b>Шаг 1.</b> Открой каталог, выбери модель и нажми «Арендовать». Ключ появится один раз — скопируй сразу.</p>
+  <p><b>Шаг 2.</b> В своём коде меняешь два поля: <code class="mono">base_url</code> и <code class="mono">api_key</code>. Всё остальное остаётся как было.</p>
+  <div class="code mb"><button class="copy-btn" data-copy="#g2code">копировать</button><pre id="g2code">client = OpenAI(
+    api_key="na_live_ВАШ_КЛЮЧ",
+    base_url="https://api.neonapi.demo/v1",
+)</pre></div>
+  <p><b>Шаг 3.</b> Отправляй запрос. В ответе придёт поле <code class="mono">cost_usd</code> — стоимость именно этого вызова.</p>
+  <p><b>Шаг 4.</b> Поставь бюджетный алерт. Без него длинный агентный цикл способен съесть месячный лимит за час.</p>
+  <p class="note">В этой демо-версии endpoint не существует. Код показывает форму интеграции, а не рабочий адрес.</p>
+</div></div>
+
+<div class="modal-back" id="post3"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">инженерия</span>
+  <h3>Кэш входа: как срезать 90% счёта</h3>
+  <p class="dim">21 ноября 2026 · 6 минут</p>
+  <p>Агент на каждом ходу отправляет всю историю целиком. Системный промпт, описание инструментов, первые сообщения — они не меняются, но оплачиваются заново.</p>
+  <p>Кэширование читает эту часть по пониженной ставке. У Claude Sonnet 5.5 чтение стоит $0.10 против $2 базового входа — в двадцать раз дешевле.</p>
+  <div class="table-wrap mb"><table><thead><tr><th>Операция</th><th>Множитель</th><th>Sonnet 5.5</th></tr></thead><tbody>
+    <tr><td>Обычный вход</td><td class="num">1×</td><td class="num">$2.00</td></tr>
+    <tr><td>Запись в кэш (5 мин)</td><td class="num">1.25×</td><td class="num">$2.50</td></tr>
+    <tr><td>Запись в кэш (1 час)</td><td class="num">2×</td><td class="num">$4.00</td></tr>
+    <tr><td>Чтение кэша</td><td class="num">0.05×</td><td class="num">$0.10</td></tr>
+  </tbody></table></div>
+  <p><b>Точка окупаемости.</b> Пятиминутный кэш отбивается после первого же чтения, часовой — после второго. Если между ходами пауза больше пяти минут, бери часовой TTL.</p>
+  <p class="note">У多数 моделей множитель чтения 0.1, у свежих Claude — 0.05. В калькуляторе мы считаем консервативно по 0.1.</p>
+</div></div>
+
+<div class="modal-back" id="post4"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">инженерия</span>
+  <h3>Пиковые часы DeepSeek</h3>
+  <p class="dim">14 ноября 2026 · 3 минуты</p>
+  <p>DeepSeek делит сутки на пик и офпик. Пик — 01:00–04:00 и 06:00–10:00 UTC по будням, кроме китайских праздников. Всё остальное время, включая выходные, — офпик по половинной цене.</p>
+  <div class="table-wrap mb"><table><thead><tr><th>Модель</th><th>Офпик вход/выход</th><th>Пик вход/выход</th></tr></thead><tbody>
+    <tr><td>V4.1 Flash</td><td class="num">$0.15 / $0.60</td><td class="num">$0.30 / $1.20</td></tr>
+    <tr><td>V4 Pro</td><td class="num">$0.66 / $1.98</td><td class="num">$1.32 / $3.96</td></tr>
+  </tbody></table></div>
+  <p>Для Москвы пик приходится на 04:00–07:00 и 09:00–13:00. Ночной батч, запущенный в 23:00 по МСК, попадает в офпик целиком.</p>
+  <p><b>Приём.</b> Ставь очередь на пакетную обработку и запускай её после 13:00 МСК — экономия ровно половина счёта без единой строчки изменений в промптах.</p>
+</div></div>
+
+<div class="modal-back" id="post5"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">гайд</span>
+  <h3>Fallback-цепочка на три модели</h3>
+  <p class="dim">07 ноября 2026 · 5 минут</p>
+  <p>Одна модель — одна точка отказа. Провайдер может вернуть 429, уйти в деградацию или просто закрыть доступ к версии.</p>
+  <p>Рабочая схема: основная модель среднего класса, запасная того же уровня у другого вендора и дешёвая третья для деградации без падения.</p>
+  <div class="code mb"><button class="copy-btn" data-copy="#g5code">копировать</button><pre id="g5code">{
+  "router": [
+    "claude-sonnet-5-5",
+    "gpt-6.2-sol",
+    "gemini-3-8-flash"
+  ],
+  "retry_on": [429, 500, 503],
+  "timeout_ms": 30000
+}</pre></div>
+  <p>Порядок в списке = порядок попыток. Собери его перетаскиванием в разделе «Роутер» на странице каталога.</p>
+  <p class="note">Важно: у моделей разные форматы тулзов. Перед переключением прогони свои evals — иначе агент будет молча терять вызовы функций.</p>
+  <a class="btn mt" href="услуги.html#router">Собрать роутер</a>
+</div></div>
+
+<div class="modal-back" id="post6"><div class="modal glass modal-holder">
+  <button class="modal-close">✕</button><span class="eyebrow">цены</span>
+  <h3>Ноябрьский срез: кто дешевле</h3>
+  <p class="dim">02 ноября 2026 · 4 минуты</p>
+  <p>Смотреть только на цену входа — ошибка. Агент генерирует много текста, и выход обычно весит в счёте больше, чем вход.</p>
+  <div class="table-wrap mb"><table><thead><tr><th>Модель</th><th>Вход</th><th>Выход</th></tr></thead><tbody>
+    <tr><td>Ministral 3 3B</td><td class="num">$0.10</td><td class="num">$0.10</td></tr>
+    <tr><td>GPT-6 Luna</td><td class="num">$0.05</td><td class="num">$0.25</td></tr>
+    <tr><td>Qwen3.8 Flash</td><td class="num">$0.15</td><td class="num">$0.47</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td class="num">$0.10</td><td class="num">$0.50</td></tr>
+    <tr><td>Mistral Small 4</td><td class="num">$0.15</td><td class="num">$0.60</td></tr>
+    <tr><td>DeepSeek V4.1 Flash</td><td class="num">$0.15</td><td class="num">$0.60</td></tr>
+  </tbody></table></div>
+  <p>При профиле «3000 входа / 1000 выхода» на запрос разница между верхней и нижней строкой — примерно в шесть раз. На миллионе запросов это уже ощутимые деньги.</p>
+  <a class="btn mt" href="услуги.html#calc">Посчитать свой профиль</a>
+</div></div>
+
+<script src="интеракт.js"></script>
+</body>
+</html>

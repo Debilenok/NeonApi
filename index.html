@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEONAPI — аренда API нейросетей по одному ключу</title>
+<meta name="description" content="Демо-витрина аренды API: 23 модели у 7 провайдеров, актуальные прайсы за 1M токенов, калькулятор и роутер.">
+<link rel="stylesheet" href="стил.css">
+</head>
+<body>
+
+<!-- фоновые слои: канвас + туманности + сетка -->
+<canvas id="sky" data-intensity="1" aria-hidden="true"></canvas>
+<div class="bg-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg-grid" data-parallax="0.06" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="индекс.html">Главная</a>
+      <a href="о-нас.html">О нас</a>
+      <a href="услуги.html">Каталог</a>
+      <a href="блог.html">Блог</a>
+      <a href="контакты.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-reveal>прайсы обновлены 29.11.2026</span>
+        <h1 data-reveal data-delay="80">Один ключ.<br><span class="grad-text">Двадцать три нейросети.</span></h1>
+        <p class="lead" data-reveal data-delay="160">
+          Аренда доступа к API OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral и Alibaba
+          через единый endpoint. Платишь за токены, а не за семь подписок.
+        </p>
+        <div class="hero-cta" data-reveal data-delay="240">
+          <a class="btn" href="услуги.html">Открыть каталог</a>
+          <button class="btn ghost" data-modal-open="#demoModal">Как это работает</button>
+        </div>
+        <div class="hero-stats" data-reveal data-delay="320">
+          <div><b><span data-count="23">0</span></b><span>моделей в каталоге</span></div>
+          <div><b><span data-count="7">0</span></b><span>провайдеров</span></div>
+          <div><b><span data-count="99.97" data-dec="2">0</span>%</b><span>аптайм шлюза</span></div>
+          <div><b><span data-count="214">0</span> мс</b><span>медианная задержка</span></div>
+        </div>
+      </div>
+
+      <!-- живой терминал -->
+      <div class="terminal glass" data-reveal data-delay="200">
+        <div class="term-bar"><i></i><i></i><i></i><span>bash — neonapi-demo</span></div>
+        <div class="term-body" id="termOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- бегущая строка провайдеров -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>OpenAI</span><span>Anthropic</span><span>Google DeepMind</span><span>DeepSeek</span><span>xAI</span><span>Mistral</span><span>Alibaba Qwen</span>
+      <span>OpenAI</span><span>Anthropic</span><span>Google DeepMind</span><span>DeepSeek</span><span>xAI</span><span>Mistral</span><span>Alibaba Qwen</span>
+    </div>
+  </div>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">зачем это</span>
+        <h2>Шлюз вместо семи интеграций</h2>
+        <p>Каждый провайдер — свой формат запросов, свои лимиты, своя валюта и свой биллинг. Мы прячем это за одним совместимым с OpenAI интерфейсом.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card glass" data-reveal>
+          <div class="avatar mb">⇄</div>
+          <h3>Единый формат</h3>
+          <p class="dim">Меняешь строку <code class="mono">model</code> — и тот же код уходит в Claude, Gemini или Grok. SDK не переустанавливаешь.</p>
+        </article>
+        <article class="card glass" data-reveal data-delay="100">
+          <div class="avatar mb">₽</div>
+          <h3>Прозрачный счёт</h3>
+          <p class="dim">Стоимость каждого запроса в ответе. Переключай валюту на рубли по курсу ЦБ — 82,2732 ₽ за доллар.</p>
+        </article>
+        <article class="card glass" data-reveal data-delay="200">
+          <div class="avatar mb">↯</div>
+          <h3>Fallback-роутер</h3>
+          <p class="dim">Собери цепочку моделей перетаскиванием. Упала первая или поймала 429 — запрос уходит следующей.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТАРИФЫ: табы со скользящим индикатором -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">тарифы</span>
+        <h2>Платишь за токены, не за воздух</h2>
+        <p>Наценка шлюза фиксированная и видна в счёте отдельной строкой. Базовые цены — публичные прайсы провайдеров.</p>
+      </div>
+
+      <div data-tabs class="tabs" data-reveal>
+        <span class="tab-ind"></span>
+        <button class="tab on" data-tab="payg">Pay-as-you-go</button>
+        <button class="tab" data-tab="team">Team</button>
+        <button class="tab" data-tab="ent">Enterprise</button>
+      </div>
+
+      <div class="tab-panel on" data-panel="payg">
+        <div class="grid g2">
+          <div class="card glass">
+            <h3>Pay-as-you-go</h3>
+            <p class="dim">Для соло-разработчиков и пет-проектов.</p>
+            <p style="font-size:2.2rem;color:#fff;margin:0">+7% <span style="font-size:.9rem;color:var(--dim)">к прайсу провайдера</span></p>
+            <ul class="dim" style="padding-left:18px;line-height:2">
+              <li>Без абонплаты и минимального депозита</li>
+              <li>Все 23 модели, включая бюджетные</li>
+              <li>Batch −50% и кэш входа ×0.1</li>
+              <li>Логи запросов 7 дней</li>
+            </ul>
+            <a class="btn mt" href="услуги.html">Выбрать модель</a>
+          </div>
+          <div class="card glass">
+            <h3>Что входит бесплатно</h3>
+            <div class="acc-item open">
+              <button class="acc-head">Стартовые кредиты <i>+</i></button>
+              <div class="acc-body"><div><p>5 долларов на баланс после подтверждения почты. Хватает примерно на 700 тысяч входных токенов Haiku 5.5.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Тестовый режим <i>+</i></button>
+              <div class="acc-body"><div><p>Заголовок <code class="mono">X-Dry-Run: 1</code> возвращает расчёт стоимости и число токенов, не обращаясь к модели.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Алерты по бюджету <i>+</i></button>
+              <div class="acc-body"><div><p>Порог в долларах на день и на месяц. При превышении шлюз отвечает 402 вместо тихого слива баланса.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="team">
+        <div class="card glass">
+          <h3>Team — 4 900 ₽/мес за рабочее место</h3>
+          <p class="dim">Наценка снижена до +4%, общие ключи и раздельные бюджеты по проектам.</p>
+          <div class="table-wrap mt">
+            <table>
+              <thead><tr><th>Возможность</th><th>PAYG</th><th>Team</th></tr></thead>
+              <tbody>
+                <tr><td>Наценка шлюза</td><td class="num">+7%</td><td class="num">+4%</td></tr>
+                <tr><td>Ключей на аккаунт</td><td class="num">3</td><td class="num">50</td></tr>
+                <tr><td>Хранение логов</td><td class="num">7 дней</td><td class="num">90 дней</td></tr>
+                <tr><td>Приоритет в очереди</td><td>нет</td><td>да</td></tr>
+                <tr><td>Раздельные бюджеты</td><td>нет</td><td>да</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="btn mt" href="контакты.html">Обсудить подключение</a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="ent">
+        <div class="card glass">
+          <h3>Enterprise — по договору</h3>
+          <p class="dim">Выделенная ёмкость, приватный регион инференса, SLA 99,99% и счета в рублях с закрывающими документами.</p>
+          <div class="grid g3 mt">
+            <div><h4>Приватный регион</h4><p class="dim">Frankfurt или Singapore, данные не покидают выбранный контур.</p></div>
+            <div><h4>Свой роутер</h4><p class="dim">Правила маршрутизации по цене, задержке и качеству ответа.</p></div>
+            <div><h4>Поддержка 24/7</h4><p class="dim">Выделенный канал и дежурный инженер на инциденты.</p></div>
+          </div>
+          <a class="btn mt" href="контакты.html">Запросить условия</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОПУЛЯРНЫЕ МОДЕЛИ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head flex between" data-reveal>
+        <div>
+          <span class="eyebrow">витрина</span>
+          <h2>Что берут чаще всего</h2>
+        </div>
+        <div class="flex">
+          <button class="chip on" data-cur="USD">$ USD</button>
+          <button class="chip" data-cur="RUB">₽ RUB</button>
+        </div>
+      </div>
+      <div class="grid g4">
+        <article class="card glass" data-reveal>
+          <span class="vendor">Anthropic</span><h3>Claude Sonnet 5.5</h3>
+          <div class="price-row"><div><small>вход</small><b data-usd="2">$2.00</b></div><div><small>выход</small><b data-usd="10">$10.00</b></div></div>
+          <p class="dim" style="font-size:.85rem">Контекст 1M. Кэш-чтение $0.10 за 1M.</p>
+          <a class="btn sm" href="услуги.html">В каталог</a>
+        </article>
+        <article class="card glass" data-reveal data-delay="80">
+          <span class="vendor">OpenAI</span><h3>GPT-6.2 Sol</h3>
+          <div class="price-row"><div><small>вход</small><b data-usd="2">$2.00</b></div><div><small>выход</small><b data-usd="10">$10.00</b></div></div>
+          <p class="dim" style="font-size:.85rem">Кэш входа $0.10. Batch вдвое дешевле.</p>
+          <a class="btn sm" href="услуги.html">В каталог</a>
+        </article>
+        <article class="card glass" data-reveal data-delay="160">
+          <span class="vendor">Google</span><h3>Gemini 4 Carbon</h3>
+          <div class="price-row"><div><small>вход</small><b data-usd="2">$2.00</b></div><div><small>выход</small><b data-usd="10">$10.00</b></div></div>
+          <p class="dim" style="font-size:.85rem">Промо до 30.11. С 1 декабря — $4/$20.</p>
+          <a class="btn sm" href="услуги.html">В каталог</a>
+        </article>
+        <article class="card glass" data-reveal data-delay="240">
+          <span class="vendor">DeepSeek</span><h3>V4.1 Flash</h3>
+          <div class="price-row"><div><small>вход</small><b data-usd="0.15">$0.15</b></div><div><small>выход</small><b data-usd="0.6">$0.60</b></div></div>
+          <p class="dim" style="font-size:.85rem">Off-peak. В пиковые часы тариф ×2.</p>
+          <a class="btn sm" href="услуги.html">В каталог</a>
+        </article>
+      </div>
+      <p class="note mt" data-reveal>Цены — публичные прайсы провайдеров на ноябрь 2026. Сайт демонстрационный: ключи и заказы вымышленные.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="card glass center" data-reveal style="padding:52px 26px">
+        <h2>Собери свой стек за две минуты</h2>
+        <p class="dim" style="max-width:60ch;margin-inline:auto">Выбери модели, выпусти демо-ключ, посчитай смету в калькуляторе. Регистрация не нужна — всё считается прямо в браузере.</p>
+        <div class="flex" style="justify-content:center;margin-top:22px">
+          <a class="btn" href="услуги.html">Начать</a>
+          <a class="btn ghost" href="блог.html">Читать гайды</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo mb" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+        <p class="dim" style="font-size:.88rem">Демонстрационная витрина аренды API нейросетей. Учебный проект, реальные платежи не проводятся.</p>
+        <div class="socials">
+          <a class="soc" href="#" aria-label="Telegram">TG</a>
+          <a class="soc" href="#" aria-label="GitHub">GH</a>
+          <a class="soc" href="#" aria-label="Discord">DC</a>
+          <a class="soc" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+      <div><h5>Продукт</h5><ul>
+        <li><a href="услуги.html">Каталог моделей</a></li>
+        <li><a href="услуги.html#calc">Калькулятор</a></li>
+        <li><a href="услуги.html#keys">API-ключи</a></li>
+        <li><a href="услуги.html#router">Роутер</a></li>
+      </ul></div>
+      <div><h5>Компания</h5><ul>
+        <li><a href="о-нас.html">О нас</a></li>
+        <li><a href="блог.html">Блог</a></li>
+        <li><a href="контакты.html">Контакты</a></li>
+        <li><a href="контакты.html#faq">FAQ</a></li>
+      </ul></div>
+      <div>
+        <h5>Дайджест</h5>
+        <form id="subForm" class="flex">
+          <div class="field" style="flex:1 1 150px"><input type="email" placeholder="почта для дайджеста" aria-label="Email"></div>
+          <button class="btn sm" type="submit">OK</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> NEONAPI Demo. Все ключи вымышленные.</span>
+      <span>Курс ЦБ РФ: 82,2732 ₽ / $1 от 28.11.2026</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="btn sm" style="position:fixed;right:18px;bottom:88px;z-index:700;opacity:0;transition:opacity .3s" aria-label="Наверх">↑</button>
+
+<!-- модалка «как это работает» -->
+<div class="modal-back" id="demoModal">
+  <div class="modal glass modal-holder">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <span class="eyebrow">за 4 шага</span>
+    <h3>Как работает аренда</h3>
+    <div class="timeline mt">
+      <div class="tl-item"><time>ШАГ 1</time><h4>Выбираешь модели</h4><p class="dim">Фильтруешь каталог по провайдеру, цене и контексту.</p></div>
+      <div class="tl-item"><time>ШАГ 2</time><h4>Выпускаешь ключ</h4><p class="dim">Один ключ на все выбранные модели. В демо он генерируется локально.</p></div>
+      <div class="tl-item"><time>ШАГ 3</time><h4>Меняешь base_url</h4><p class="dim">Ставишь наш адрес в любом OpenAI-совместимом SDK.</p></div>
+      <div class="tl-item"><time>ШАГ 4</time><h4>Следишь за сметой</h4><p class="dim">Калькулятор считает день, месяц и год по твоим объёмам.</p></div>
+    </div>
+    <a class="btn mt" href="услуги.html">Перейти в каталог</a>
+  </div>
+</div>
+
+<script src="интеракт.js"></script>
+</body>
+</html>

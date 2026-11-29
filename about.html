@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О нас — NEONAPI</title>
+<link rel="stylesheet" href="стил.css">
+</head>
+<body>
+<canvas id="sky" data-intensity="0.6" aria-hidden="true"></canvas>
+<div class="bg-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="индекс.html">Главная</a>
+      <a href="о-нас.html">О нас</a>
+      <a href="услуги.html">Каталог</a>
+      <a href="блог.html">Блог</a>
+      <a href="контакты.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>с 2024 года</span>
+      <h1 data-reveal data-delay="80">Мы делаем <span class="grad-text">зоопарк моделей</span> управляемым</h1>
+      <p class="lead" data-reveal data-delay="160">
+        NEONAPI — вымышленная компания из этого учебного проекта. Но задача у неё настоящая:
+        в 2026 году у команды легко набирается пять провайдеров, и каждый ломает интеграцию по-своему.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g4">
+      <div class="card glass center" data-reveal><b style="font-size:2rem;color:#fff"><span data-count="23">0</span></b><p class="dim">моделей</p></div>
+      <div class="card glass center" data-reveal data-delay="80"><b style="font-size:2rem;color:#fff"><span data-count="7">0</span></b><p class="dim">провайдеров</p></div>
+      <div class="card glass center" data-reveal data-delay="160"><b style="font-size:2rem;color:#fff"><span data-count="1.4" data-dec="1">0</span> млрд</b><p class="dim">токенов в сутки</p></div>
+      <div class="card glass center" data-reveal data-delay="240"><b style="font-size:2rem;color:#fff"><span data-count="312">0</span></b><p class="dim">команд на шлюзе</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g2">
+      <div data-reveal>
+        <span class="eyebrow">история</span>
+        <h2>Как всё начиналось</h2>
+        <div class="timeline mt">
+          <div class="tl-item"><time>МАРТ 2024</time><h4>Скрипт на 200 строк</h4><p class="dim">Два разработчика устали держать три SDK и написали прослойку с одним форматом запроса.</p></div>
+          <div class="tl-item"><time>НОЯБРЬ 2024</time><h4>Первый внешний клиент</h4><p class="dim">Прослойку отдали знакомому стартапу. Через месяц она держала 40 миллионов токенов в день.</p></div>
+          <div class="tl-item"><time>ИЮЛЬ 2025</time><h4>Роутер и fallback</h4><p class="dim">Добавили цепочки моделей: 429 от одного провайдера перестал ронять продакшен.</p></div>
+          <div class="tl-item"><time>ФЕВРАЛЬ 2026</time><h4>Кэш и batch</h4><p class="dim">Научились пробрасывать prompt caching и пакетный режим — счета клиентов упали втрое.</p></div>
+          <div class="tl-item"><time>НОЯБРЬ 2026</time><h4>23 модели, 7 вендоров</h4><p class="dim">Актуальный прайс пересобирается автоматически при каждом изменении у провайдера.</p></div>
+        </div>
+      </div>
+
+      <div data-reveal data-delay="120">
+        <span class="eyebrow">принципы</span>
+        <h2>Во что мы верим</h2>
+        <div class="acc-item open mt" data-acc-single>
+          <button class="acc-head">Цена не должна быть сюрпризом <i>+</i></button>
+          <div class="acc-body"><div><p>Стоимость возвращается в теле каждого ответа. Наценка шлюза — отдельной строкой, а не растворена в тарифе.</p></div></div>
+        </div>
+        <div class="acc-item" data-acc-single>
+          <button class="acc-head">Никакого вендорлока <i>+</i></button>
+          <div class="acc-body"><div><p>Формат запроса совместим с OpenAI. Уйти от нас — поменять base_url обратно, код переписывать не нужно.</p></div></div>
+        </div>
+        <div class="acc-item" data-acc-single>
+          <button class="acc-head">Логи принадлежат клиенту <i>+</i></button>
+          <div class="acc-body"><div><p>Экспорт в JSON и CSV, удаление по запросу. Содержимое промптов не используется для обучения чего-либо.</p></div></div>
+        </div>
+        <div class="acc-item" data-acc-single>
+          <button class="acc-head">Дешёвая модель по умолчанию <i>+</i></button>
+          <div class="acc-body"><div><p>Роутер отправляет простые ходы на бюджетные модели и поднимает флагман только там, где он реально нужен.</p></div></div>
+        </div>
+
+        <div class="card glass mt">
+          <h4>Инфраструктура</h4>
+          <p class="dim" style="font-size:.9rem">Точки присутствия: Frankfurt, Singapore, Virginia. Медианная добавленная задержка шлюза — 18 мс, полная медиана ответа — 214 мс.</p>
+          <div class="flex">
+            <span class="tag">SOC2 (в процессе)</span><span class="tag">GDPR</span><span class="tag">EU-residency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">команда</span><h2>Кто за этим стоит</h2><p>Персонажи вымышленные, роли — вполне настоящие для такого продукта.</p></div>
+      <div class="grid g4">
+        <article class="card glass" data-reveal><div class="avatar mb">МК</div><h3>Марта Ковач</h3><p class="dim">CEO. Раньше держала платформу в финтехе, знает цену простоям.</p></article>
+        <article class="card glass" data-reveal data-delay="80"><div class="avatar mb">ДЛ</div><h3>Данила Лунёв</h3><p class="dim">CTO. Автор роутера и той самой прослойки на 200 строк.</p></article>
+        <article class="card glass" data-reveal data-delay="160"><div class="avatar mb">АС</div><h3>Ая Соколова</h3><p class="dim">Head of Infra. Дежурит по аптайму и считает миллисекунды.</p></article>
+        <article class="card glass" data-reveal data-delay="240"><div class="avatar mb">РТ</div><h3>Рустам Тагиров</h3><p class="dim">DX-инженер. Пишет гайды и следит, чтобы примеры кода запускались.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="card glass center" data-reveal style="padding:46px 24px">
+        <h2>Хочешь так же?</h2>
+        <p class="dim">Каталог открыт без регистрации. Ключи демо, но интерфейс настоящий.</p>
+        <a class="btn mt" href="услуги.html">Смотреть модели</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo mb" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+        <p class="dim" style="font-size:.88rem">Учебный проект. Компания и персонажи вымышленные.</p>
+        <div class="socials"><a class="soc" href="#">TG</a><a class="soc" href="#">GH</a><a class="soc" href="#">DC</a><a class="soc" href="#">X</a></div>
+      </div>
+      <div><h5>Продукт</h5><ul><li><a href="услуги.html">Каталог</a></li><li><a href="услуги.html#calc">Калькулятор</a></li><li><a href="услуги.html#keys">Ключи</a></li></ul></div>
+      <div><h5>Компания</h5><ul><li><a href="о-нас.html">О нас</a></li><li><a href="блог.html">Блог</a></li><li><a href="контакты.html">Контакты</a></li></ul></div>
+      <div><h5>Дайджест</h5><form id="subForm" class="flex"><div class="field" style="flex:1 1 150px"><input type="email" placeholder="почта" aria-label="Email"></div><button class="btn sm" type="submit">OK</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> NEONAPI Demo</span><span>Курс ЦБ РФ 82,2732 ₽/$</span></div>
+  </div>
+</footer>
+
+<button id="toTop" class="btn sm" style="position:fixed;right:18px;bottom:88px;z-index:700;opacity:0;transition:opacity .3s">↑</button>
+<script src="интеракт.js"></script>
+</body>
+</html>

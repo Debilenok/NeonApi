@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог API и цены — NEONAPI</title>
+<link rel="stylesheet" href="стил.css">
+</head>
+<body>
+<canvas id="sky" data-intensity="0.55" aria-hidden="true"></canvas>
+<div class="bg-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="индекс.html">Главная</a>
+      <a href="о-нас.html">О нас</a>
+      <a href="услуги.html">Каталог</a>
+      <a href="блог.html">Блог</a>
+      <a href="контакты.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:30px">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>прайс от 29.11.2026</span>
+      <h1 data-reveal data-delay="60">Каталог <span class="grad-text">моделей и тарифов</span></h1>
+      <p class="lead" data-reveal data-delay="120">Цены за 1 миллион токенов, как у провайдеров. Фильтры, сортировка и калькулятор работают локально — сервера тут нет.</p>
+      <div class="flex mt" data-reveal data-delay="180">
+        <button class="chip on" data-cur="USD">$ USD</button>
+        <button class="chip" data-cur="RUB">₽ RUB</button>
+        <span class="dim" style="font-size:.82rem">курс ЦБ РФ 82,2732 ₽ за $1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section style="padding-top:20px">
+    <div class="wrap catalog-layout">
+
+      <!-- панель фильтров -->
+      <aside class="filters glass" data-reveal>
+        <div class="f-group">
+          <h4>Провайдер</h4>
+          <div class="chips">
+            <button class="chip" data-vendor="OpenAI">OpenAI</button>
+            <button class="chip" data-vendor="Anthropic">Anthropic</button>
+            <button class="chip" data-vendor="Google">Google</button>
+            <button class="chip" data-vendor="DeepSeek">DeepSeek</button>
+            <button class="chip" data-vendor="xAI">xAI</button>
+            <button class="chip" data-vendor="Mistral">Mistral</button>
+            <button class="chip" data-vendor="Alibaba">Alibaba</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <h4>Возможности</h4>
+          <div class="chips">
+            <button class="chip" data-tag="reasoning">рассуждения</button>
+            <button class="chip" data-tag="code">код</button>
+            <button class="chip" data-tag="vision">зрение</button>
+            <button class="chip" data-tag="tools">тулзы</button>
+            <button class="chip" data-tag="long">длинный контекст</button>
+            <button class="chip" data-tag="audio">аудио</button>
+            <button class="chip" data-tag="image">картинки</button>
+            <button class="chip" data-tag="cheap">бюджет</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <h4>Макс. цена входа</h4>
+          <input type="range" id="maxIn" min="0.05" max="10" step="0.05" value="10">
+          <div class="flex between"><span class="dim" style="font-size:.78rem">за 1M токенов</span><span class="range-val" id="maxInVal">$10.00</span></div>
+        </div>
+
+        <div class="f-group">
+          <h4>Контекст не меньше</h4>
+          <div class="field">
+            <select id="ctxSel">
+              <option value="0">любой</option>
+              <option value="200000">200K</option>
+              <option value="500000">500K</option>
+              <option value="1000000">1M</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="check"><input type="checkbox" id="cheapOnly"> Только дешёвый выход (≤ $2)</label>
+        </div>
+
+        <div class="f-group">
+          <button class="btn sm ghost" id="resetFilters" style="width:100%">Сбросить всё</button>
+        </div>
+      </aside>
+
+      <!-- результаты -->
+      <div>
+        <div class="search-row">
+          <div class="field"><input id="q" type="search" placeholder="Поиск: sonnet, gemini, deepseek…" aria-label="Поиск модели"></div>
+          <div class="field" style="flex:0 1 220px">
+            <select id="sortSel" aria-label="Сортировка">
+              <option value="popular">Сначала популярные</option>
+              <option value="cheap">Сначала дешёвые</option>
+              <option value="pricey">Сначала дорогие</option>
+              <option value="fast">По скорости</option>
+              <option value="ctx">По размеру контекста</option>
+              <option value="az">По алфавиту</option>
+            </select>
+          </div>
+        </div>
+        <div class="count-line">
+          <span>Найдено моделей: <b id="found" style="color:var(--pink)">0</b></span>
+          <span>Цены за 1M токенов · batch −50% · кэш входа ×0.1</span>
+        </div>
+        <div class="models" id="models"></div>
+        <p class="note mt">Витрина демонстрационная. Прайсы взяты из публичных тарифов провайдеров (ноябрь 2026), ноendpoint, ключи и заказы вымышленные.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <section id="calc">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">смета</span><h2>Калькулятор стоимости</h2><p>Задай объёмы — увидишь стоимость дня, месяца и года. Кэш и batch учитываются.</p></div>
+      <div class="grid g2">
+        <div class="card glass" data-reveal>
+          <div class="field mb"><label>Модель</label><select id="calcModel"></select></div>
+          <div class="mb">
+            <label class="dim" style="font-size:.8rem">Входных токенов в день: <b class="range-val" id="calcInVal">2 000 000</b></label>
+            <input type="range" id="calcIn" min="10000" max="50000000" step="10000" value="2000000">
+          </div>
+          <div class="mb">
+            <label class="dim" style="font-size:.8rem">Выходных токенов в день: <b class="range-val" id="calcOutVal">600 000</b></label>
+            <input type="range" id="calcOut" min="5000" max="20000000" step="5000" value="600000">
+          </div>
+          <div class="mb">
+            <label class="dim" style="font-size:.8rem">Доля кэшированного входа: <b class="range-val" id="calcCacheVal">30%</b></label>
+            <input type="range" id="calcCache" min="0" max="90" step="5" value="30">
+          </div>
+          <label class="check"><input type="checkbox" id="calcBatch"> Использовать Batch API (−50%)</label>
+          <p class="note mt" id="calcNote"></p>
+        </div>
+
+        <div class="card glass" data-reveal data-delay="100">
+          <h3>Результат</h3>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><td>Один запрос (1K вход / 1K выход)</td><td class="num" id="calcReq">—</td></tr>
+                <tr><td>В день</td><td class="num" id="calcDay">—</td></tr>
+                <tr><td>В месяц (30 дней)</td><td class="num" id="calcMonth">—</td></tr>
+                <tr><td>В год</td><td class="num" id="calcYear">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dim mt" style="font-size:.85rem">Расчёт по базовым ставкам провайдера, без наценки шлюза. Кэшированный вход считается по множителю 0.1 — у части моделей он ниже.</p>
+          <div class="flex mt">
+            <button class="btn" data-modal-open="#quoteModal">Сохранить смету</button>
+            <a class="btn ghost" href="контакты.html">Обсудить объём</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КЛЮЧИ -->
+  <section id="keys">
+    <div class="wrap">
+      <div class="sec-head flex between" data-reveal>
+        <div><span class="eyebrow">доступ</span><h2>Твои API-ключи</h2><p>Генерируются в браузере и лежат в localStorage. Никуда не отправляются и ничего не открывают.</p></div>
+        <div class="flex">
+          <button class="btn sm" id="genKey">Выпустить ключ</button>
+          <button class="btn sm ghost" id="clearKeys">Отозвать все</button>
+        </div>
+      </div>
+      <div id="keyList" data-reveal></div>
+
+      <div class="grid g2 mt">
+        <div class="card glass" data-reveal>
+          <h4>Python</h4>
+          <div class="code"><button class="copy-btn" data-copy="#pyCode">копировать</button><pre id="pyCode">from openai import OpenAI
+
+client = OpenAI(
+    api_key="na_live_ВАШ_КЛЮЧ",
+    base_url="https://api.neonapi.demo/v1",
+)
+
+r = client.chat.completions.create(
+    model="claude-sonnet-5-5",
+    messages=[{"role": "user", "content": "привет"}],
+)
+print(r.choices[0].message.content)</pre></div>
+        </div>
+        <div class="card glass" data-reveal data-delay="100">
+          <h4>JavaScript</h4>
+          <div class="code"><button class="copy-btn" data-copy="#jsCode">копировать</button><pre id="jsCode">const res = await fetch("https://api.neonapi.demo/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer na_live_ВАШ_КЛЮЧ",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    model: "gemini-3-8-flash",
+    messages: [{ role: "user", content: "привет" }]
+  })
+});
+console.log(await res.json());</pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РОУТЕР: drag & drop -->
+  <section id="router">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">drag &amp; drop</span><h2>Собери fallback-цепочку</h2><p>Перетащи модели в правую колонку. Порядок сверху вниз — порядок попыток. С клавиатуры: Tab до карточки, затем Enter.</p></div>
+      <div class="dnd">
+        <div class="dnd-col glass" data-reveal>
+          <h4>Доступные модели</h4>
+          <div class="dnd-list" id="dndPool">
+            <div class="dnd-item" data-model="claude-haiku-5-5"><span class="grip">⠿</span> Claude Haiku 5.5 <span class="prio">резерв</span></div>
+            <div class="dnd-item" data-model="gpt-6-luna"><span class="grip">⠿</span> GPT-6 Luna <span class="prio">резерв</span></div>
+            <div class="dnd-item" data-model="deepseek-flash"><span class="grip">⠿</span> DeepSeek V4.1 Flash <span class="prio">резерв</span></div>
+            <div class="dnd-item" data-model="mistral-small-4"><span class="grip">⠿</span> Mistral Small 4 <span class="prio">резерв</span></div>
+            <div class="dnd-item" data-model="qwen3.8-flash"><span class="grip">⠿</span> Qwen3.8 Flash <span class="prio">резерв</span></div>
+          </div>
+        </div>
+        <div class="dnd-col glass" data-reveal data-delay="100">
+          <h4>Активный роутер</h4>
+          <div class="dnd-list" id="dndActive">
+            <div class="dnd-item" data-model="claude-sonnet-5-5"><span class="grip">⠿</span> Claude Sonnet 5.5 <span class="prio">#1</span></div>
+            <div class="dnd-item" data-model="gpt-6.2-sol"><span class="grip">⠿</span> GPT-6.2 Sol <span class="prio">#2</span></div>
+            <div class="dnd-item" data-model="gemini-3-8-flash"><span class="grip">⠿</span> Gemini 3.8 Flash <span class="prio">#3</span></div>
+          </div>
+          <p class="note mt" id="dndSummary"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СРАВНЕНИЕ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">шпаргалка</span><h2>Что брать под задачу</h2></div>
+      <div class="table-wrap" data-reveal>
+        <table>
+          <thead><tr><th>Задача</th><th>Модель</th><th>Вход / 1M</th><th>Выход / 1M</th><th>Почему</th></tr></thead>
+          <tbody>
+            <tr><td>Классификация, роутинг</td><td>Claude Haiku 5.5</td><td class="num" data-usd="0.1">$0.10</td><td class="num" data-usd="0.5">$0.50</td><td>Дёшево и быстро на коротких промптах</td></tr>
+            <tr><td>Кодинг-агент</td><td>Claude Sonnet 5.5</td><td class="num" data-usd="2">$2.00</td><td class="num" data-usd="10">$10.00</td><td>Контекст 1M, кэш-чтение $0.10</td></tr>
+            <tr><td>Сложное рассуждение</td><td>GPT-6.2 Astra</td><td class="num" data-usd="8">$8.00</td><td class="num" data-usd="40">$40.00</td><td>Флагман, дорого — включать точечно</td></tr>
+            <tr><td>Огромные документы</td><td>Gemini 3.8 Flash</td><td class="num" data-usd="0.75">$0.75</td><td class="num" data-usd="3.75">$3.75</td><td>1M контекста по цене среднего сегмента</td></tr>
+            <tr><td>Ночной батч</td><td>DeepSeek V4.1 Flash</td><td class="num" data-usd="0.15">$0.15</td><td class="num" data-usd="0.6">$0.60</td><td>Off-peak вдвое дешевле пика</td></tr>
+            <tr><td>EU-резидентность</td><td>Mistral Large 4</td><td class="num" data-usd="0.7">$0.70</td><td class="num" data-usd="2.1">$2.10</td><td>Европейский хостинг, открытые веса</td></tr>
+            <tr><td>Edge / офлайн</td><td>Ministral 3 3B</td><td class="num" data-usd="0.1">$0.10</td><td class="num" data-usd="0.1">$0.10</td><td>Симметричный тариф, крошечная модель</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo mb" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+        <p class="dim" style="font-size:.88rem">Демо-витрина. Реальные запросы к провайдерам не выполняются.</p>
+        <div class="socials"><a class="soc" href="#">TG</a><a class="soc" href="#">GH</a><a class="soc" href="#">DC</a><a class="soc" href="#">X</a></div>
+      </div>
+      <div><h5>Продукт</h5><ul><li><a href="услуги.html">Каталог</a></li><li><a href="услуги.html#calc">Калькулятор</a></li><li><a href="услуги.html#keys">Ключи</a></li><li><a href="услуги.html#router">Роутер</a></li></ul></div>
+      <div><h5>Компания</h5><ul><li><a href="о-нас.html">О нас</a></li><li><a href="блог.html">Блог</a></li><li><a href="контакты.html">Контакты</a></li></ul></div>
+      <div><h5>Дайджест</h5><form id="subForm" class="flex"><div class="field" style="flex:1 1 150px"><input type="email" placeholder="почта" aria-label="Email"></div><button class="btn sm" type="submit">OK</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> NEONAPI Demo</span><span>Курс ЦБ РФ 82,2732 ₽/$ от 28.11.2026</span></div>
+  </div>
+</footer>
+
+<button id="toTop" class="btn sm" style="position:fixed;right:18px;bottom:88px;z-index:700;opacity:0;transition:opacity .3s">↑</button>
+
+<!-- модалка аренды -->
+<div class="modal-back" id="rentModal">
+  <div class="modal glass modal-holder">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <span class="eyebrow">демо-выдача</span>
+    <h3 id="rentTitle">Аренда</h3>
+    <p class="dim" id="rentDesc"></p>
+    <div class="field mb"><label>Тариф</label>
+      <select id="rentPlan">
+        <option>Pay-as-you-go (+7%)</option>
+        <option>Team (+4%)</option>
+        <option>Enterprise (по договору)</option>
+      </select>
+    </div>
+    <div class="field mb"><label>Лимит на месяц, $</label><input type="number" value="50" min="1" max="100000"></div>
+    <button class="btn" id="rentConfirm">Выпустить ключ</button>
+    <div id="rentResult"></div>
+  </div>
+</div>
+
+<!-- модалка информации о модели -->
+<div class="modal-back" id="infoModal">
+  <div class="modal glass modal-holder">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <div id="infoBody"></div>
+  </div>
+</div>
+
+<!-- модалка сохранения сметы -->
+<div class="modal-back" id="quoteModal">
+  <div class="modal glass modal-holder">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <span class="eyebrow">экспорт</span>
+    <h3>Смета готова</h3>
+    <p class="dim">В реальном сервисе тут была бы PDF-выгрузка и отправка на почту. В демо просто копируем текст.</p>
+    <div class="code"><button class="copy-btn" data-copy="#quoteText">копировать</button><pre id="quoteText">NEONAPI — предварительная смета
+Дата: 29.11.2026
+Валюта расчёта: по курсу ЦБ РФ 82,2732 ₽/$
+Batch: −50% при включённом режиме
+Кэш входа: множитель 0.1
+Итог смотри в блоке «Результат» на странице каталога.</pre></div>
+    <button class="btn mt" onclick="closeModal()">Понятно</button>
+  </div>
+</div>
+
+<script src="интеракт.js"></script>
+</body>
+</html>

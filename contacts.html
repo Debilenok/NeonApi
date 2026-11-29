@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — NEONAPI</title>
+<link rel="stylesheet" href="стил.css">
+</head>
+<body>
+<canvas id="sky" data-intensity="0.65" aria-hidden="true"></canvas>
+<div class="bg-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="индекс.html">Главная</a>
+      <a href="о-нас.html">О нас</a>
+      <a href="услуги.html">Каталог</a>
+      <a href="блог.html">Блог</a>
+      <a href="контакты.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:24px">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>ответим за 4 часа</span>
+      <h1 data-reveal data-delay="60">Расскажи, <span class="grad-text">что строишь</span></h1>
+      <p class="lead" data-reveal data-delay="120">Подберём модели под нагрузку и посчитаем смету. Форма демонстрационная — данные остаются в браузере.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap grid g2">
+      <!-- форма -->
+      <div class="card glass" data-reveal>
+        <h3>Заявка на подключение</h3>
+        <form class="form-grid" data-validate novalidate>
+          <div class="field">
+            <label for="f-name">Как к тебе обращаться *</label>
+            <input id="f-name" name="name" type="text" placeholder="Имя" autocomplete="name">
+            <span class="mark">✓</span><span class="hint"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Почта *</label>
+            <input id="f-email" name="email" type="email" placeholder="you@company.dev" autocomplete="email">
+            <span class="mark">✓</span><span class="hint"></span>
+          </div>
+          <div class="field">
+            <label for="f-company">Компания или проект</label>
+            <input id="f-company" name="company" type="text" placeholder="необязательно">
+            <span class="mark">✓</span><span class="hint"></span>
+          </div>
+          <div class="field">
+            <label for="f-budget">Ориентировочный бюджет в месяц, $</label>
+            <input id="f-budget" name="budget" type="number" min="0" max="10000000" placeholder="например, 300">
+            <span class="mark">✓</span><span class="hint"></span>
+          </div>
+          <div class="field">
+            <label for="f-task">Что за задача *</label>
+            <select id="f-task" name="task">
+              <option>Кодинг-агент</option>
+              <option>Чат-бот поддержки</option>
+              <option>Обработка документов</option>
+              <option>Голосовой ассистент</option>
+              <option>Генерация изображений</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Детали *</label>
+            <textarea id="f-msg" name="msg" rows="4" placeholder="Объёмы, текущий стек, что болит"></textarea>
+            <span class="hint"></span>
+          </div>
+          <label class="check"><input type="checkbox" name="agree"> Согласен на обработку данных (демо, ничего не отправляется)</label>
+          <button class="btn" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+
+      <!-- контакты + FAQ -->
+      <div>
+        <div class="card glass mb" data-reveal data-delay="100">
+          <h3>Прямые каналы</h3>
+          <div class="key-row"><span class="dot-live"></span><span class="key-val">support@neonapi.demo</span><button class="btn sm ghost" data-copy="support@neonapi.demo">копировать</button></div>
+          <div class="key-row"><span class="dot-live"></span><span class="key-val">sales@neonapi.demo</span><button class="btn sm ghost" data-copy="sales@neonapi.demo">копировать</button></div>
+          <div class="key-row"><span class="dot-live"></span><span class="key-val">status.neonapi.demo</span><span class="key-meta">все системы в норме</span></div>
+          <p class="note mt">Адреса вымышленные. Это учебный макет, письма никто не читает.</p>
+          <div class="socials mt">
+            <a class="soc" href="#" aria-label="Telegram">TG</a>
+            <a class="soc" href="#" aria-label="GitHub">GH</a>
+            <a class="soc" href="#" aria-label="Discord">DC</a>
+            <a class="soc" href="#" aria-label="X">X</a>
+          </div>
+        </div>
+
+        <div class="card glass" data-reveal data-delay="180" id="faq">
+          <h3>Частые вопросы</h3>
+          <div data-acc-single>
+            <div class="acc-item open">
+              <button class="acc-head">Это настоящий сервис? <i>+</i></button>
+              <div class="acc-body"><div><p>Нет. Это учебный фронтенд-проект. Ключи генерируются случайно, endpoint не существует, платежи не проводятся. Реальные только цифры прайсов — они взяты из публичных тарифов провайдеров.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Откуда цены? <i>+</i></button>
+              <div class="acc-body"><div><p>Из официальных прайс-страниц OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral и Alibaba Cloud по состоянию на ноябрь 2026. Рублёвые значения пересчитаны по курсу ЦБ РФ 82,2732 ₽ за доллар.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Куда деваются мои ключи? <i>+</i></button>
+              <div class="acc-body"><div><p>В localStorage твоего браузера, и только туда. Кнопка «Отозвать все» очищает хранилище. Никаких сетевых запросов сайт не делает.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Почему цена выхода важнее входа? <i>+</i></button>
+              <div class="acc-body"><div><p>В агентных сценариях модель генерирует много текста, включая скрытые рассуждения. Они тарифицируются как выход. Дешёвый вход при дорогом выходе даёт большой счёт.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-head">Можно ли забрать этот код себе? <i>+</i></button>
+              <div class="acc-body"><div><p>Да. Три файла стилей и скриптов плюс пять HTML-страниц, никаких зависимостей и сборки. Меняешь переменные в начале CSS — получаешь свою палитру.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g3">
+      <div class="card glass" data-reveal><h4>Frankfurt</h4><p class="dim">Основной контур для EU-клиентов. Данные не покидают Евросоюз.</p><span class="tag"> latency ~180 мс</span></div>
+      <div class="card glass" data-reveal data-delay="80"><h4>Singapore</h4><p class="dim">Азиатский контур, здесь живут Qwen и DeepSeek с минимальным плечом.</p><span class="tag">latency ~210 мс</span></div>
+      <div class="card glass" data-reveal data-delay="160"><h4>Virginia</h4><p class="dim">Американский контур для тех, кому нужна US-резидентность.</p><span class="tag">latency ~240 мс</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo mb" href="индекс.html"><span class="logo-mark"></span>NEON<b>API</b></a>
+        <p class="dim" style="font-size:.88rem">Учебный проект по фронтенду. Vanilla HTML/CSS/JS.</p>
+        <div class="socials"><a class="soc" href="#">TG</a><a class="soc" href="#">GH</a><a class="soc" href="#">DC</a><a class="soc" href="#">X</a></div>
+      </div>
+      <div><h5>Продукт</h5><ul><li><a href="услуги.html">Каталог</a></li><li><a href="услуги.html#calc">Калькулятор</a></li><li><a href="услуги.html#keys">Ключи</a></li></ul></div>
+      <div><h5>Компания</h5><ul><li><a href="о-нас.html">О нас</a></li><li><a href="блог.html">Блог</a></li><li><a href="контакты.html">Контакты</a></li></ul></div>
+      <div><h5>Дайджест</h5><form id="subForm" class="flex"><div class="field" style="flex:1 1 150px"><input type="email" placeholder="почта" aria-label="Email"></div><button class="btn sm" type="submit">OK</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> NEONAPI Demo</span><span>Курс ЦБ РФ 82,2732 ₽/$</span></div>
+  </div>
+</footer>
+
+<button id="toTop" class="btn sm" style="position:fixed;right:18px;bottom:88px;z-index:700;opacity:0;transition:opacity .3s">↑</button>
+<script src="интеракт.js"></script>
+</body>
+</html>
